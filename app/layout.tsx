@@ -18,15 +18,15 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Marin Barroso – Portfolio mécanique & préparation auto",
+    default: "Marin Barroso – Technicien R&D mécanique",
     template: "%s – Marin Barroso",
   },
   description: "Portfolio de Marin Barroso, étudiant en Bachelor Sciences & Ingénierie spécialité Mécanique-production à Arts et Métiers Bordeaux.",
-  keywords: ["mécanique automobile", "préparation course", "Arts et Métiers", "CAO", "SolidWorks", "CATIA", "soudure", "restauration moto"],
+  keywords: ["technicien R&D mécanique", "amélioration continue", "mécanique automobile", "Arts et Métiers", "CAO", "SolidWorks", "CATIA", "soudure", "restauration moto"],
   authors: [{ name: "Marin Barroso" }],
   openGraph: {
-    title: "Marin Barroso – Portfolio mécanique & préparation auto",
-    description: "Portfolio de Marin Barroso, étudiant en mécanique automobile à Arts et Métiers Bordeaux",
+    title: "Marin Barroso – Technicien R&D mécanique",
+    description: "Portfolio de Marin Barroso, technicien R&D mécanique, étudiant à Arts et Métiers Bordeaux",
     type: "website",
     locale: "fr_FR",
   },

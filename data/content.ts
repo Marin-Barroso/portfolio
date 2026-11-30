@@ -27,7 +27,7 @@ export const content = {
 
   hero: {
     name: "MARIN BARROSO",
-    subtitle: "Mécanique automobile & préparation course",
+    subtitle: "Technicien R&D mécanique · conception, fabrication, amélioration continue",
     tagline: "Étudiant en 3e année de Bachelor en Sciences et Ingénierie – Arts et Métiers Bordeaux",
     badge: "En alternance 2026-2027 – contrat de professionnalisation",
     buttons: {

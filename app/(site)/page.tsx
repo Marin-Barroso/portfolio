@@ -14,7 +14,7 @@ export default function Home() {
           <Reveal>
             <p className="label-mono mb-4">Arts et Métiers Bordeaux · Bachelor 3e année</p>
             <h1 className="text-gradient mb-6 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-              Marin Barroso, mécanique automobile et préparation course.
+              Marin Barroso, technicien R&amp;D mécanique.
             </h1>
             <p className="mb-6 max-w-2xl text-lg text-soft">{hero.tagline}</p>
             <p className="mb-8 inline-flex items-center gap-3 rounded-full border border-aqua/40 bg-aqua/10 px-4 py-2 text-sm font-semibold text-aqua">
