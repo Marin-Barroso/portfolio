@@ -164,7 +164,8 @@ export const content = {
     { label: "Email", value: "marin.barroso@ensam.eu", href: "mailto:marin.barroso@ensam.eu" },
     { label: "Téléphone", value: "07 67 46 70 70", href: "tel:+33767467070" },
     { label: "LinkedIn", value: "Marin Barroso", href: "https://www.linkedin.com/in/marin-barroso-35ab832a5/" },
-    { label: "GitHub", value: "Marin-Barroso", href: "https://github.com/Marin-Barroso" }
+    { label: "GitHub", value: "Marin-Barroso", href: "https://github.com/Marin-Barroso" },
+    { label: "VerdiCar", value: "verdicar.netlify.app", href: "https://verdicar.netlify.app" }
   ],
 
   // Synthèse du syllabus du Bachelor de Technologie (Arts et Métiers)
