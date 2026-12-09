@@ -12,7 +12,6 @@ export default function Home() {
       <section className="py-16 sm:py-24">
         <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
           <Reveal>
-            <p className="label-mono mb-4">Arts et Métiers Bordeaux · Bachelor 3e année</p>
             <h1 className="text-gradient mb-6 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
               Marin Barroso, technicien R&amp;D mécanique.
             </h1>
@@ -31,9 +30,14 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={0.1} className="relative mx-auto w-56 sm:w-64 md:w-72">
-            <div className="absolute inset-x-4 bottom-0 top-10 rounded-[2rem] bg-gradient-to-b from-violet/50 to-teal/40 blur-2xl" aria-hidden="true" />
+            {/* Halo rond derrière la photo, et bas de la photo en fondu : elle se fond dans le fond au lieu d'être coupée net */}
+            <div className="absolute inset-x-0 top-6 aspect-square rounded-full bg-gradient-to-br from-violet/45 to-teal/35 blur-3xl" aria-hidden="true" />
             {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
-            <img src={asset(about.image)} alt="Marin Barroso" className="relative w-full drop-shadow-2xl" />
+            <img
+              src={asset(about.image)}
+              alt="Marin Barroso"
+              className="relative w-full [mask-image:radial-gradient(ellipse_50%_62%_at_50%_36%,black_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_50%_62%_at_50%_36%,black_62%,transparent_100%)]"
+            />
           </Reveal>
         </div>
 
@@ -64,18 +68,31 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="pb-8">
-        <Reveal>
-          <h2 className="mb-6 text-2xl font-extrabold">Missions récentes</h2>
-        </Reveal>
-        <div className="grid gap-5 md:grid-cols-3">
-          {missions.slice(0, 3).map((m, i) => (
-            <Reveal key={m.slug} delay={i * 0.08}>
-              <MissionCard mission={m} />
+      {/* Missions récentes : les pro d'abord, les perso en dessous */}
+      {[
+        { id: "pro", title: "Missions pro récentes", list: missions.filter((m) => m.type === "Pro").slice(0, 3) },
+        { id: "perso", title: "Missions perso récentes", list: missions.filter((m) => m.type === "Perso").slice(0, 3) },
+      ].map((g) =>
+        g.list.length === 0 ? null : (
+          <section key={g.id} className="pb-12">
+            <Reveal>
+              <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+                <h2 className="text-2xl font-extrabold">{g.title}</h2>
+                <Link href={`/missions/#${g.id}`} className="text-sm font-semibold text-aqua hover:underline">
+                  Toutes les missions {g.id} →
+                </Link>
+              </div>
             </Reveal>
-          ))}
-        </div>
-      </section>
+            <div className="grid gap-5 md:grid-cols-3">
+              {g.list.map((m, i) => (
+                <Reveal key={m.slug} delay={i * 0.08}>
+                  <MissionCard mission={m} />
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )
+      )}
     </div>
   );
 }

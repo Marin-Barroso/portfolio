@@ -27,11 +27,13 @@ body {
   min-height: 100vh;
   color: var(--color-fg);
   font-family: var(--font-sans);
+  /* Halos de taille fixe, qui défilent avec la page : fondu progressif, sans ligne de coupure
+     (l'ancien fond « fixed » se coupait net sur certains téléphones et en capture pleine page) */
   background:
-    radial-gradient(circle at 90% 0, rgb(124 58 237 / 0.35), transparent 45%),
-    radial-gradient(circle at 0 100%, rgb(6 182 212 / 0.3), transparent 45%),
+    radial-gradient(1100px circle at 100% 0, rgb(124 58 237 / 0.35), transparent 60%),
+    radial-gradient(900px circle at 0 760px, rgb(6 182 212 / 0.22), transparent 65%),
     var(--color-ink);
-  background-attachment: fixed;
+  background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

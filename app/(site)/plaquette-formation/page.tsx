@@ -3,7 +3,11 @@ import { Card, PageShell } from "@/components/ui";
 import { content } from "@/data/content";
 import { PLAQUETTE_URL } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Plaquette de formation" };
+export const metadata: Metadata = {
+  title: "Plaquette de formation",
+  description:
+    "Le Bachelor en Sciences et Ingénierie des Arts et Métiers, spécialité mécanique-production : programme des trois années et plaquette officielle.",
+};
 
 export default function PlaquettePage() {
   return (

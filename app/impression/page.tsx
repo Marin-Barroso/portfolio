@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { content } from "@/data/content";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, missionLabel } from "@/lib/site";
 import "./print.css";
+import TocPages from "./TocPages";
 
 // Source du PDF téléchargeable : une page HTML par page A4, imprimée par scripts/generate-pdf.mjs
 export const metadata: Metadata = {
@@ -10,20 +11,21 @@ export const metadata: Metadata = {
 };
 
 
-const { hero, contact, about, skills, timeline, missions, competenceTable, skillCategories, alternance, formation } = content;
+const { hero, contact, about, skills, timeline, missions, competenceTable, skillCategories, formation } = content;
 // Une fiche mission peut tenir sur plusieurs pages : la numérotation est faite par Chrome
 // (marges @page de print.css), le sommaire renvoie donc vers des liens internes
 const SUMMARY = [
   { label: "Profil et alternance", id: "profil" },
   { label: "Curriculum vitae", id: "cv" },
   { label: "Compétences", id: "competences" },
-  ...missions.map((m, i) => ({ label: `Mission ${i + 1} · ${m.title}`, id: m.slug })),
+  ...[...missions].sort((a, b) => (a.type === b.type ? 0 : a.type === "Pro" ? -1 : 1)).map((m) => ({ label: `${missionLabel(m)} · ${m.title}`, id: m.slug })),
   { label: "Ma formation", id: "formation" },
 ];
 
-function Page({ id, section, large, children }: { id: string; section: string; large?: boolean; children: React.ReactNode }) {
+
+function Page({ id, section, large, dense, children }: { id: string; section: string; large?: boolean; dense?: boolean; children: React.ReactNode }) {
   return (
-    <section id={id} className={`page${large ? " large" : ""}`}>
+    <section id={id} className={`page${large ? " large" : ""}${dense ? " dense" : ""}`}>
       <header className="page-head">
         <span>
           <b>Marin Barroso</b> · Portfolio
@@ -53,9 +55,9 @@ function uniqueTags(list: string[]) {
   });
 }
 
-// Numéros (1, 2…) des missions où une compétence a été pratiquée
+// Missions (« pro 1 », « perso 2 »…) où une compétence a été pratiquée
 function missionNumbers(slugs: string[]) {
-  return missions.flatMap((m, i) => (slugs.includes(m.slug) ? [i + 1] : []));
+  return missions.filter((m) => slugs.includes(m.slug)).map((m) => missionLabel(m).replace("Mission ", ""));
 }
 
 export default function PrintPortfolio() {
@@ -73,7 +75,7 @@ export default function PrintPortfolio() {
           <p style={{ marginTop: "8mm", fontSize: "16pt", fontWeight: 600 }}>{hero.subtitle}</p>
           <p style={{ marginTop: "3mm", color: "#c4c4e8", maxWidth: "140mm" }}>{hero.tagline}</p>
           <p className="badge" style={{ marginTop: "8mm" }}>
-            En alternance 2026-2027 · contrat de professionnalisation
+            En alternance 2026-2027 chez Proditec · contrat d&apos;apprentissage
           </p>
         </div>
         <div className="grid3" style={{ gridTemplateColumns: "repeat(4, 1fr)" }}>
@@ -114,7 +116,11 @@ export default function PrintPortfolio() {
         <div className="box tint">
           <p className="h3">Mon alternance 2026-2027</p>
           <dl className="kv">
-            {alternance.details.map((d) => (
+            {/* Version courte dans le PDF : la page Profil doit tenir sur une page avec le sommaire */}
+            {[
+              { label: "Entreprise", value: "Proditec, Pessac · technicien R&D mécanique" },
+              { label: "Contrat", value: "Contrat d'apprentissage, du 4 novembre 2026 au 29 octobre 2027" },
+            ].map((d) => (
               <div key={d.label} style={{ display: "contents" }}>
                 <dt>{d.label}</dt>
                 <dd>{d.value}</dd>
@@ -148,8 +154,11 @@ export default function PrintPortfolio() {
           <ul className="list" style={{ gap: "1.2mm" }}>
             {SUMMARY.map((s) => (
               <li key={s.label}>
-                <a href={`#${s.id}`}>
-                  <span style={{ color: "var(--violet)", fontWeight: 800 }}>→</span> {s.label}
+                <a href={`#${s.id}`} className="toc-line">
+                  <span>
+                    <span style={{ color: "var(--violet)", fontWeight: 800 }}>→</span> {s.label}
+                  </span>
+                  <span className="toc-page" data-page-for={s.id} />
                 </a>
               </li>
             ))}
@@ -206,16 +215,17 @@ export default function PrintPortfolio() {
       </Page>
 
       {/* 4. Compétences */}
-      <Page id="competences" section="Compétences">
+      <Page id="competences" section="Compétences" dense>
         <div>
           <p className="kicker">Compétences</p>
           <h2 className="title">Ce que je sais faire, et où je l&apos;ai appris</h2>
         </div>
-        <div className="grid2">
+        {/* Deux colonnes équilibrées (et non une grille) : le tableau remonte sur la même page */}
+        <div className="cols2">
           {skillCategories.map((c) => (
             <div key={c.slug} className="box">
               <p className="h3">{c.title}</p>
-              <ul className="list" style={{ gap: "1.8mm" }}>
+              <ul className="list" style={{ gap: "1mm" }}>
                 {skills.technical
                   .filter((s) => s.category === c.slug)
                   .map((s) => {
@@ -224,7 +234,7 @@ export default function PrintPortfolio() {
                       <li key={s.name}>
                         <b>{s.name}</b>
                         <br />
-                        <span className="muted" style={{ fontSize: "9pt" }}>
+                        <span className="muted" style={{ fontSize: "8.5pt" }}>
                           {s.level}
                           {nums.length > 0 && ` · mission${nums.length > 1 ? "s" : ""} ${nums.join(", ")}`}
                         </span>
@@ -261,12 +271,12 @@ export default function PrintPortfolio() {
       </Page>
 
       {/* 5 à 8. Fiches mission */}
-      {missions.map((m, i) => (
-        // Plus de 5 étapes : texte normal et étapes compactes sur deux colonnes, pour tenir sur moins de pages
-        <Page key={m.slug} id={m.slug} large={m.details.steps.length <= 5} section={`Mission ${i + 1} / ${missions.length}`}>
+      {[...missions].sort((a, b) => (a.type === b.type ? 0 : a.type === "Pro" ? -1 : 1)).map((m) => (
+        // Fiche courte (5 étapes au plus, textes courts) : texte plus grand ; sinon texte normal pour tenir sur moins de pages
+        <Page key={m.slug} id={m.slug} large={m.details.steps.length <= 5 && !longTexts(m)} section={missionLabel(m)}>
           <div>
             <p className="kicker">
-              Mission {i + 1} · {m.type === "Pro" ? "Mission en entreprise" : "Projet personnel"}
+              {missionLabel(m)} · {m.type === "Pro" ? "Mission en entreprise" : "Projet personnel"}
             </p>
             <h2 className="title">{m.title}</h2>
             <p className="muted" style={{ marginTop: "2mm" }}>
@@ -302,7 +312,7 @@ export default function PrintPortfolio() {
           </div>
           <div>
             <p className="h3">Les étapes</p>
-            {m.details.steps.length > 5 ? (
+            {m.details.steps.length > 3 ? (
               <ol className="grid2 steps-compact" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {m.details.steps.map((s, j) => (
                   <li key={j} className="box">
@@ -322,27 +332,32 @@ export default function PrintPortfolio() {
               </ol>
             )}
           </div>
-          {/* Textes longs : une case par ligne en pleine largeur plutôt que trois colonnes étroites */}
-          <div className={longTexts(m) ? "list" : "grid3"}>
-            <div className="box">
-              <p className="kicker" style={{ marginBottom: "2mm" }}>
-                Faits marquants
-              </p>
-              <p>{m.details.highlights}</p>
-            </div>
-            <div className="box">
-              <p className="kicker" style={{ marginBottom: "2mm" }}>
-                Ce que j&apos;ai appris
-              </p>
-              <p>{m.details.skills}</p>
-            </div>
-            <div className="box">
-              <p className="kicker" style={{ marginBottom: "2mm" }}>
-                Ce que j&apos;ai aimé
-              </p>
-              <p>{m.details.liked}</p>
-            </div>
-          </div>
+          {/* Textes longs : « Faits marquants » en pleine largeur, les deux autres côte à côte (plutôt que trois colonnes étroites) */}
+          {(() => {
+            const box = (title: string, text: string) => (
+              <div className="box">
+                <p className="kicker" style={{ marginBottom: "2mm" }}>
+                  {title}
+                </p>
+                <p>{text}</p>
+              </div>
+            );
+            return longTexts(m) ? (
+              <>
+                {box("Faits marquants", m.details.highlights)}
+                <div className="grid2">
+                  {box("Ce que j'ai appris", m.details.skills)}
+                  {box("Ce que j'ai aimé", m.details.liked)}
+                </div>
+              </>
+            ) : (
+              <div className="grid3">
+                {box("Faits marquants", m.details.highlights)}
+                {box("Ce que j'ai appris", m.details.skills)}
+                {box("Ce que j'ai aimé", m.details.liked)}
+              </div>
+            );
+          })()}
           {m.photos && m.photos.length > 0 && (
             <div className="grid2">
               {m.photos.slice(0, 2).map((p) => (
@@ -426,6 +441,7 @@ export default function PrintPortfolio() {
           </dl>
         </div>
       </Page>
+      <TocPages />
     </div>
   );
 }

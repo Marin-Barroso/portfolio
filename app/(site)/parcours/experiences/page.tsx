@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { Card, PageShell, Tags, PlaquetteButton } from "@/components/ui";
 import { content } from "@/data/content";
 
-export const metadata: Metadata = { title: "Stages et expériences" };
+export const metadata: Metadata = {
+  title: "Stages et expériences",
+  description:
+    "Mes stages et expériences, de la plus récente à la plus ancienne : pôle mécanique chez Speed Motors, garage, soudure, Fablab.",
+};
 
 export default function ExperiencesPage() {
   return (

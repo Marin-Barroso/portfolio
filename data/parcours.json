@@ -15,6 +15,18 @@
   ],
   "experiences": [
     {
+      "year": "2026-2027",
+      "duration": "Apprentissage, 1 an",
+      "title": "Alternance technicien R&D mécanique",
+      "company": "Proditec, Pessac",
+      "description": "Machines d'inspection automatique par vision, pour l'industrie pharmaceutique et la monnaie. Amélioration continue et outils d'organisation (conception de l'outil « Mon planning »).",
+      "isAutomotive": false,
+      "skills": [
+        "Amélioration continue",
+        "Analyse du besoin"
+      ]
+    },
+    {
       "year": "2026",
       "duration": "11 semaines",
       "title": "Stage technicien assistant responsable du pôle mécanique",

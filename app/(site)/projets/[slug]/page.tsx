@@ -1,48 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { Card, PageShell, Tags, Todo } from "@/components/ui";
-import { content } from "@/data/content";
-import { PROJECTS } from "@/lib/site";
+import { asset } from "@/lib/site";
+
+// La rubrique « Projets perso » a été fusionnée avec « Missions perso » :
+// les anciennes adresses restent valides et renvoient vers la page Missions.
+const OLD_SLUGS = ["moto-50", "applications"];
 
 export function generateStaticParams() {
-  return PROJECTS.map((p) => ({ slug: p.slug }));
+  return OLD_SLUGS.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  return { title: PROJECTS.find((p) => p.slug === slug)?.title };
-}
+export const metadata: Metadata = { title: "Missions perso", robots: { index: false } };
 
-export default async function ProjetPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const project = PROJECTS.find((p) => p.slug === slug);
-  if (!project) notFound();
-
+export default function ProjetRedirect() {
+  const target = asset("/missions/#perso");
   return (
-    <PageShell crumbs={[{ label: "Projets perso" }, { label: project.title }]} title={project.title} intro={project.intro}>
-      {project.items.length === 0 ? (
-        <Todo>Cette page attend tes projets : titres, descriptions et photos.</Todo>
-      ) : (
-        <div className="grid gap-5 md:grid-cols-2">
-          {project.items.map((it) => (
-            <Card key={it.title} hover>
-              <p className="label-mono">
-                {/* Le numéro suit le tri des missions, il est donc recalculé ici */}
-                {it.mission ? `Mission ${content.missions.findIndex((m) => m.slug === it.mission) + 1}` : it.kind}
-              </p>
-              <h2 className="mt-2 text-lg font-semibold">{it.title}</h2>
-              <p className="mt-2 text-fg">{it.text}</p>
-              <Tags items={it.tags} />
-              {it.mission && (
-                <Link href={`/missions/${it.mission}/`} className="mt-4 inline-block text-sm font-semibold text-aqua">
-                  Voir la fiche mission →
-                </Link>
-              )}
-            </Card>
-          ))}
-        </div>
-      )}
-    </PageShell>
+    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <meta httpEquiv="refresh" content={`0; url=${target}`} />
+      <p className="text-lg text-soft">
+        Mes projets personnels sont maintenant dans{" "}
+        <Link href="/missions/#perso" className="text-aqua underline underline-offset-4">
+          Missions perso
+        </Link>
+        .
+      </p>
+    </div>
   );
 }

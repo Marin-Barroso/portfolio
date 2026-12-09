@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { Card, PageShell, PlaquetteButton } from "@/components/ui";
 import { content } from "@/data/content";
 
-export const metadata: Metadata = { title: "Formation" };
+export const metadata: Metadata = {
+  title: "Formation",
+  description:
+    "Ma formation, du bac technologique au Bachelor en Sciences et Ingénierie, spécialité mécanique-production, à Arts et Métiers Bordeaux.",
+};
 
 export default function FormationPage() {
   return (

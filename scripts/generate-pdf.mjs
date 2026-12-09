@@ -41,6 +41,8 @@ server.listen(0, () => {
       // Les runners Linux de GitHub Actions n'autorisent pas le bac à sable de Chrome
       ...(process.platform === "linux" ? ["--no-sandbox"] : []),
       "--no-pdf-header-footer",
+      // Le serveur est local : pas de proxy
+      "--no-proxy-server",
       "--virtual-time-budget=15000",
       `--print-to-pdf=${TARGET}`,
       url,

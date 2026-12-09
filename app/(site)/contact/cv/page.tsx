@@ -3,7 +3,11 @@ import { Card, PageShell } from "@/components/ui";
 import { content } from "@/data/content";
 import { PDF_NAME, PDF_URL, asset } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Mon CV" };
+export const metadata: Metadata = {
+  title: "Mon CV",
+  description:
+    "Mon CV en une page : formation, expériences en atelier et en entreprise, compétences techniques, langues. À télécharger en PDF.",
+};
 
 export default function CvPage() {
   const { contact, timeline, skills, about } = content;

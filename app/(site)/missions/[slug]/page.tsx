@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card, KeyValues, PageShell, Tags } from "@/components/ui";
 import { content } from "@/data/content";
-import { asset } from "@/lib/site";
+import { asset, missionLabel } from "@/lib/site";
+import Gallery from "@/components/Gallery";
 
 export function generateStaticParams() {
   return content.missions.map((m) => ({ slug: m.slug }));
@@ -11,7 +12,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: content.missions.find((m) => m.slug === slug)?.title };
+  const m = content.missions.find((x) => x.slug === slug);
+  // Description propre à la fiche (Google, aperçu de partage) : la phrase de mission
+  return { title: m?.title, description: m?.details.mission };
 }
 
 export default async function MissionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -19,13 +22,16 @@ export default async function MissionPage({ params }: { params: Promise<{ slug: 
   const index = content.missions.findIndex((m) => m.slug === slug);
   if (index === -1) notFound();
   const m = content.missions[index];
-  const next = content.missions[(index + 1) % content.missions.length];
+  // Mission suivante dans l'ordre de numérotation : pro 1, 2… puis perso 1, 2…
+  const ordered = [...content.missions].sort((a, b) => (a.type === b.type ? 0 : a.type === "Pro" ? -1 : 1));
+  const pos = ordered.findIndex((x) => x.slug === slug);
+  const next = ordered[(pos + 1) % ordered.length];
 
   return (
     <PageShell
       crumbs={[{ label: "Missions", href: "/missions/" }, { label: m.title }]}
       title={m.title}
-      intro={`Mission ${index + 1} · ${m.type === "Pro" ? "En entreprise" : "Projet perso"} · ${m.location}`}
+      intro={`${missionLabel(m)} · ${m.location}`}
     >
       <div className="grid gap-5 lg:grid-cols-[2fr_1fr]">
         <Card>
@@ -86,18 +92,7 @@ export default async function MissionPage({ params }: { params: Promise<{ slug: 
       {m.photos && m.photos.length > 0 && (
         <>
           <h2 className="mb-4 mt-10 text-xl font-extrabold">En images</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {m.photos.map((p) => (
-              <figure key={p.image} className="glass overflow-hidden !p-0">
-                <a href={asset(p.image)} target="_blank" rel="noopener noreferrer">
-                  {/* Image entière (object-contain) : les captures d'écran ne sont pas rognées */}
-                  {/* eslint-disable-next-line @next/next/no-img-element -- export statique, images déjà optimisées à l'envoi */}
-                  <img src={asset(p.image)} alt={p.caption || m.title} loading="lazy" className="aspect-[4/3] w-full bg-black/40 object-contain" />
-                </a>
-                {p.caption && <figcaption className="px-4 py-3 text-sm text-soft">{p.caption}</figcaption>}
-              </figure>
-            ))}
-          </div>
+          <Gallery photos={m.photos.map((p) => ({ src: asset(p.image), caption: p.caption, alt: p.caption || m.title }))} />
         </>
       )}
 

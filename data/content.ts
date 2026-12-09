@@ -31,7 +31,7 @@ export const content = {
     name: "MARIN BARROSO",
     subtitle: "Technicien R&D mécanique · conception, fabrication, amélioration continue",
     tagline: "Étudiant en 3e année de Bachelor en Sciences et Ingénierie – Arts et Métiers Bordeaux",
-    badge: "En alternance 2026-2027 – contrat de professionnalisation",
+    badge: "En alternance 2026-2027 chez Proditec – contrat d'apprentissage",
     buttons: {
       missions: "Voir mes missions",
       contact: "Me contacter"
@@ -72,7 +72,7 @@ export const content = {
   ],
 
   about: {
-    text: "Passionné par les sports mécaniques et la technologie depuis l'enfance, je combine une formation théorique solide avec une pratique concrète en atelier. Rigoureux et méthodique, je me suis formé à la mécanique automobile et moto à travers des stages professionnels et des projets personnels. Mon objectif est de travailler dans la préparation automobile pour la course, un domaine où je peux mettre à profit mes compétences techniques et mon goût pour le travail d'équipe. À l'aise aussi bien en atelier qu'au bureau, je poursuis ma 3e année de Bachelor en alternance pour acquérir de l'expérience en entreprise.",
+    text: "Passionné par les sports mécaniques et la technologie depuis l'enfance, je combine une formation théorique solide avec une pratique concrète en atelier. Rigoureux et méthodique, je me suis formé à la mécanique automobile et moto à travers des stages professionnels et des projets personnels. Mon objectif est d'évoluer en R&D mécanique, de la conception à l'amélioration continue, en mettant à profit mes compétences techniques et mon goût pour le travail d'équipe. À l'aise aussi bien en atelier qu'au bureau, je poursuis ma 3e année de Bachelor en alternance pour acquérir de l'expérience en entreprise.",
     interests: [
       "Mécanique automobile",
       "Jiu-Jitsu brésilien (2 ans)",
@@ -97,11 +97,28 @@ export const content = {
     whatsappMessage: "Bonjour Marin, j'ai découvert votre portfolio et je souhaiterais échanger avec vous au sujet d'une opportunité."
   },
 
+  // Alternance : infos tirées du contrat d'apprentissage et du calendrier de l'école (jamais le salaire ni les données personnelles)
   alternance: {
-    intro: "En 3e année de Bachelor, la formation se poursuit en contrat de professionnalisation, en alternance entre l'école et l'entreprise, pour l'année 2026-2027.",
+    intro:
+      "Ma 3e année de Bachelor se déroule en contrat d'apprentissage chez Proditec, à Pessac, une entreprise qui conçoit et fabrique des machines d'inspection automatique par vision, pour l'industrie pharmaceutique (comprimés) et pour la monnaie (pièces).",
     details: [
-      { label: "Contrat", value: "Contrat de professionnalisation (Bachelor 3e année)" },
-      { label: "Formation", value: "Bachelor Sciences et Ingénierie, Arts et Métiers Bordeaux-Talence" }
+      { label: "Entreprise", value: "Proditec, Pessac (33)" },
+      { label: "Poste", value: "Technicien R&D mécanique" },
+      { label: "Tuteur", value: "Responsable des développements vision" },
+      { label: "Contrat", value: "Contrat d'apprentissage, 35 h par semaine" },
+      { label: "Période", value: "Du 4 novembre 2026 au 29 octobre 2027" },
+      { label: "Rythme", value: "Environ 4/5 du temps en entreprise : 31 semaines en entreprise et 7 semaines à l'école jusqu'à fin juillet 2027" },
+      { label: "Formation", value: "Bachelor en Sciences et Ingénierie, génie mécanique et production (grade de licence), Arts et Métiers Bordeaux-Talence, CFA AMTalents" }
+    ],
+    // Calendrier d'alternance 2026-2027 de l'école, à partir du début du contrat
+    calendar: [
+      { type: "Entreprise", start: "2026-11-04", end: "2027-01-15" },
+      { type: "École", start: "2027-01-18", end: "2027-02-05" },
+      { type: "Entreprise", start: "2027-02-08", end: "2027-02-26" },
+      { type: "École", start: "2027-03-01", end: "2027-03-19" },
+      { type: "Entreprise", start: "2027-03-22", end: "2027-06-11" },
+      { type: "École", start: "2027-06-14", end: "2027-06-18" },
+      { type: "Entreprise", start: "2027-06-21", end: "2027-07-31" }
     ]
   },
 
@@ -129,39 +146,6 @@ export const content = {
     }
   ],
 
-  // Projets perso : textes à confirmer par Marin avant publication
-  projects: [
-    {
-      slug: "moto-50",
-      title: "Restauration d'une moto 50 cm³",
-      intro: "Un cyclomoteur racheté en 2024 et remis en état de A à Z, mécanique et électricité.",
-      items: [
-        { title: "Restauration mécanique", kind: "Mission 3", text: "Révision, entretien et remplacement de la quasi-totalité des pièces.", tags: ["Mécanique moto", "Autonomie"], mission: "restauration-mecanique-moto-50" },
-        { title: "Restauration électrique", kind: "Mission 4", text: "Recherche de panne, réparation et fiabilisation du faisceau.", tags: ["Électricité", "Diagnostic"], mission: "restauration-electrique-moto-50" }
-      ]
-    },
-    {
-      slug: "impression-3d",
-      title: "Impression 3D",
-      intro: "À compléter : pièces conçues et imprimées.",
-      items: []
-    },
-    {
-      slug: "echecs",
-      title: "Jeu d'échecs",
-      intro: "À compléter : pièces d'échecs modélisées en 3D.",
-      items: []
-    },
-    {
-      slug: "applications",
-      title: "Applications",
-      intro: "Projets numériques conçus et développés de A à Z.",
-      items: [
-        { title: "VerdiCar", kind: "Projet perso", text: "Application Android qui guide l'inspection d'une voiture d'occasion pendant la visite et rend un verdict clair sur l'intérêt de l'achat.", tags: ["Application mobile", "Entrepreneuriat"], mission: "verdicar-application-inspection-voiture" }
-      ]
-    }
-  ],
-
   links: [
     { label: "Email", value: "marin.barroso@ensam.eu", href: "mailto:marin.barroso@ensam.eu" },
     { label: "Téléphone", value: "07 67 46 70 70", href: "tel:+33767467070" },
@@ -186,7 +170,7 @@ export const content = {
       {
         year: "3e année",
         title: "Piloter en entreprise",
-        text: "Lean manufacturing, conduite et gestion de projet, ouverture scientifique et semaines thématiques. L'année se déroule en contrat de professionnalisation, en alternance entre l'école et l'entreprise.",
+        text: "Lean manufacturing, conduite et gestion de projet, ouverture scientifique et semaines thématiques. L'année se déroule en alternance entre l'école et l'entreprise.",
       },
     ],
     pillars: [

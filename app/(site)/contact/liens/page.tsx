@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { Card, PageShell } from "@/components/ui";
 import { content } from "@/data/content";
 
-export const metadata: Metadata = { title: "Liens" };
+export const metadata: Metadata = {
+  title: "Liens",
+  description:
+    "Mes liens : e-mail, téléphone, LinkedIn et GitHub.",
+};
 
 export default function LiensPage() {
   return (

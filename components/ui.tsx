@@ -82,7 +82,7 @@ export function PlaquetteButton() {
   return (
     <div className="mt-12 flex justify-center">
       <Link href="/plaquette-formation/" className="btn-neon">
-        Plus d&apos;information sur la formation →
+        Voir la plaquette de formation →
       </Link>
     </div>
   );

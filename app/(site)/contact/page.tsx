@@ -3,7 +3,11 @@ import ContactForm from "@/components/ContactForm";
 import { Card, PageShell } from "@/components/ui";
 import { content } from "@/data/content";
 
-export const metadata: Metadata = { title: "Me contacter" };
+export const metadata: Metadata = {
+  title: "Me contacter",
+  description:
+    "Me contacter pour une question sur un projet, une mission ou mon parcours : formulaire, e-mail, téléphone, LinkedIn.",
+};
 
 export default function ContactPage() {
   const { contact } = content;

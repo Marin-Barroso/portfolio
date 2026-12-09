@@ -13,8 +13,14 @@ export const PDF_URL = `${BASE_PATH}/portfolio-marin-barroso.pdf`;
 export const PDF_NAME = "Portfolio-Marin-Barroso.pdf";
 export const PLAQUETTE_URL = `${BASE_PATH}/plaquette-bachelor-mecanique-production.pdf`;
 
-// Les projets sans contenu restent hors ligne tant qu'ils ne sont pas remplis
-export const PROJECTS = content.projects.filter((p) => p.items.length > 0);
+// Numéro d'une mission dans son groupe (pro et perso sont numérotées séparément, de la plus récente à la plus ancienne)
+export function missionNumber(m: { slug: string; type: string }) {
+  return content.missions.filter((x) => x.type === m.type).findIndex((x) => x.slug === m.slug) + 1;
+}
+// « Mission pro 2 », « Mission perso 1 »
+export function missionLabel(m: { slug: string; type: string }) {
+  return `Mission ${m.type === "Pro" ? "pro" : "perso"} ${missionNumber(m)}`;
+}
 
 export type NavItem = { label: string; href: string };
 // footer remplace items dans le plan du site quand la liste complète serait trop longue
@@ -28,7 +34,8 @@ export const NAV: NavSection[] = [
     items: [
       { label: "Formation", href: "/parcours/formation/" },
       { label: "Stages et expériences", href: "/parcours/experiences/" },
-      { label: "Alternance 2026-2027", href: "/parcours/alternance/" }
+      { label: "Alternance 2026-2027", href: "/parcours/alternance/" },
+      { label: "Plaquette de formation", href: "/plaquette-formation/" }
     ]
   },
   {
@@ -36,12 +43,12 @@ export const NAV: NavSection[] = [
     href: "/missions/",
     footer: [
       { label: "Toutes les missions", href: "/missions/" },
-      { label: "Missions perso", href: "/missions/#perso" },
-      { label: "Missions pro", href: "/missions/#pro" }
+      { label: "Missions pro", href: "/missions/#pro" },
+      { label: "Missions perso", href: "/missions/#perso" }
     ],
     items: [
       { label: "Toutes les missions", href: "/missions/" },
-      ...content.missions.map((m) => ({ label: m.title, href: `/missions/${m.slug}/` }))
+      ...[...content.missions].sort((a, b) => (a.type === b.type ? 0 : a.type === "Pro" ? -1 : 1)).map((m) => ({ label: m.title, href: `/missions/${m.slug}/` }))
     ]
   },
   {
@@ -57,13 +64,6 @@ export const NAV: NavSection[] = [
       ...content.skillCategories.map((c) => ({ label: c.title, href: `/competences/${c.slug}/` })),
       { label: "Liste détaillée", href: "/competences/" }
     ]
-  },
-  {
-    label: "Projets perso",
-    // Retiré du menu du haut à la demande de Marin, reste dans le plan du site en pied de page
-    inHeader: false,
-    href: `/projets/${PROJECTS[0].slug}/`,
-    items: PROJECTS.map((p) => ({ label: p.title, href: `/projets/${p.slug}/` }))
   },
   { label: "Plaquette de formation", href: "/plaquette-formation/" },
   {

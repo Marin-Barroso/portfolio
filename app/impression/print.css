@@ -75,7 +75,7 @@ body {
   background: #fff;
   display: flex;
   flex-direction: column;
-  gap: 6mm;
+  gap: 5mm;
   break-after: page;
 }
 
@@ -376,4 +376,55 @@ tr {
 .steps-compact .step-num {
   font-size: 14pt;
   flex: none;
+}
+
+/* Compétences : deux colonnes équilibrées, chaque rubrique reste entière */
+.cols2 {
+  column-count: 2;
+  column-gap: 4mm;
+}
+
+.cols2 > .box {
+  margin-bottom: 4mm;
+}
+
+/* Page dense (compétences) : un peu plus petit, pour que le tableau tienne sur la même page */
+.page.dense {
+  font-size: 9.5pt;
+  line-height: 1.35;
+  gap: 4mm;
+}
+
+.page.dense .box {
+  padding: 3mm 4mm;
+}
+
+.page.dense .table {
+  font-size: 8pt;
+}
+
+.page.dense .table th,
+.page.dense .table td {
+  padding: 1.2mm 2mm;
+}
+
+/* Sommaire : intitulé à gauche, numéro de page à droite */
+.toc-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+}
+
+.toc-page {
+  font-weight: 700;
+  color: var(--violet);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mise en page « comme à l'impression » le temps de calculer les numéros du sommaire */
+.measure .page {
+  width: 178mm;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
 }
