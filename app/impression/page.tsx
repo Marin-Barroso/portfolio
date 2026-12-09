@@ -271,6 +271,12 @@ export default function PrintPortfolio() {
             <h2 className="title">{m.title}</h2>
             <p className="muted" style={{ marginTop: "2mm" }}>
               {m.location} · {m.period} · {m.duration}
+              {m.link && (
+                <>
+                  {" · "}
+                  <a href={m.link}>{m.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>
+                </>
+              )}
             </p>
           </div>
           <div className="box tint">
@@ -283,6 +289,7 @@ export default function PrintPortfolio() {
               <dd>{m.details.means}</dd>
               <dt>Contraintes</dt>
               <dd>{m.details.constraints}</dd>
+
               {m.result && (
                 <>
                   <dt>Résultat</dt>

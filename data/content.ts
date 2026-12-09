@@ -11,6 +11,8 @@ export type Mission = Omit<MissionData, "details"> & {
   photos?: MissionPhoto[];
   thumbnail?: string;
   result?: string;
+  // Lien facultatif vers le site du projet (affiché sur la fiche du site et dans le PDF)
+  link?: string;
 };
 
 // Missions publiées, de la plus récente à la plus ancienne (date de début AAAA-MM saisie dans l'admin).

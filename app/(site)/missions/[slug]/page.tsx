@@ -42,6 +42,11 @@ export default async function MissionPage({ params }: { params: Promise<{ slug: 
           />
           {/* Les mots-clés déjà listés dans « Compétences mobilisées » ne sont pas répétés */}
           <Tags items={m.tags.filter((t) => !m.skills.some((sk) => sk.toLowerCase() === t.toLowerCase()))} />
+          {m.link && (
+            <a href={m.link} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-sm font-semibold text-aqua underline underline-offset-4">
+              Voir le site du projet : {m.link.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗
+            </a>
+          )}
         </Card>
         <Card>
           <p className="label-mono mb-3">Compétences mobilisées</p>

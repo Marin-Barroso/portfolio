@@ -51,6 +51,7 @@ collections:
               - { name: tags, label: "Mots-clés", widget: list, field: { name: tag, label: "Mot-clé" }, hint: "3 ou 4 mots-clés courts, sans répéter les compétences ci-dessous." }
               - { name: skills, label: "Compétences mobilisées", widget: list, field: { name: skill, label: Compétence }, hint: "Reprends si possible les noms de la rubrique Compétences." }
               - { name: result, label: "Résultat chiffré", required: false, hint: "Facultatif, une phrase avec un chiffre. Ex. : « 12 chantiers planifiés par semaine », « 30 % de temps gagné sur la révision »." }
+              - { name: link, label: "Lien du projet", required: false, hint: "Facultatif. Adresse complète du site du projet, ex. : https://verdicar.netlify.app" }
               - name: details
                 label: Détails de la fiche
                 widget: object
