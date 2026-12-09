@@ -47,12 +47,10 @@ export const NAV: NavSection[] = [
   {
     label: "Compétences",
     href: "/competences/",
-    // Menu du haut : la liste complète, puis chaque compétence mobilisée dans au moins une mission
+    // Menu du haut : la liste complète triée par catégorie, puis chaque catégorie
     items: [
-      { label: "Toutes les compétences", href: "/competences/" },
-      ...content.skills.technical
-        .filter((s) => s.missions.some((slug) => content.missions.some((m) => m.slug === slug)))
-        .map((s) => ({ label: s.name, href: `/competences/#${skillAnchor(s.name)}` }))
+      { label: "Voir toutes les compétences", href: "/competences/" },
+      ...content.skillCategories.map((c) => ({ label: c.title, href: `/competences/${c.slug}/` }))
     ],
     // Pied de page : les rubriques, puis la liste complète de toutes les compétences
     footer: [
