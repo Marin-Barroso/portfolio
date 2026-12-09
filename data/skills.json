@@ -125,7 +125,8 @@
       "level": "Pratiqué en entreprise",
       "category": "langues-savoir-etre",
       "missions": [
-        "mon-planning-outil-planification"
+        "mon-planning-outil-planification",
+        "verdicar-application-inspection-voiture"
       ],
       "experiences": []
     },
@@ -143,7 +144,44 @@
       "level": "Pratiqué en entreprise",
       "category": "langues-savoir-etre",
       "missions": [
-        "mon-planning-outil-planification"
+        "mon-planning-outil-planification",
+        "verdicar-application-inspection-voiture"
+      ],
+      "experiences": []
+    },
+    {
+      "name": "Développement d'application mobile assisté par IA",
+      "level": "Pratiqué en projet perso",
+      "category": "langues-savoir-etre",
+      "missions": [
+        "verdicar-application-inspection-voiture"
+      ],
+      "experiences": []
+    },
+    {
+      "name": "Conception d'interface (IHM)",
+      "level": "Pratiqué en projet perso",
+      "category": "langues-savoir-etre",
+      "missions": [
+        "verdicar-application-inspection-voiture"
+      ],
+      "experiences": []
+    },
+    {
+      "name": "Conformité juridique et RGPD",
+      "level": "Pratiqué en projet perso",
+      "category": "langues-savoir-etre",
+      "missions": [
+        "verdicar-application-inspection-voiture"
+      ],
+      "experiences": []
+    },
+    {
+      "name": "Création d'entreprise et marketing digital",
+      "level": "Pratiqué en projet perso",
+      "category": "langues-savoir-etre",
+      "missions": [
+        "verdicar-application-inspection-voiture"
       ],
       "experiences": []
     }

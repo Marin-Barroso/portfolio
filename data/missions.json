@@ -297,6 +297,80 @@
         "liked": "J'ai particulièrement apprécié la confiance et la reconnaissance que m'a témoignées mon supérieur, ainsi que l'autonomie croissante qu'il m'a laissée, jusqu'à me confier la responsabilité d'une équipe."
       },
       "draft": false
+    },
+    {
+      "slug": "verdicar-application-inspection-voiture",
+      "title": "Création de VerdiCar, l'œil d'un mécanicien dans la poche",
+      "type": "Perso",
+      "location": "Projet entrepreneurial personnel, Arts et Métiers (Talence)",
+      "period": "Depuis le 12/10/2026",
+      "duration": "Projet en cours, environ 2 mois à ce jour",
+      "year": "2026",
+      "start": "2026-10",
+      "thumbnail": "/images/missions/verdicar-vignette.webp",
+      "tags": [
+        "Entrepreneuriat",
+        "Intelligence artificielle"
+      ],
+      "skills": [
+        "Analyse du besoin",
+        "Gestion de projet",
+        "Conception d'interface (IHM)",
+        "Développement d'application mobile assisté par IA",
+        "Conformité juridique et RGPD",
+        "Création d'entreprise",
+        "Marketing digital",
+        "Direction artistique"
+      ],
+      "result": "Une application Android fonctionnelle en une semaine : inspection complète en 10 à 15 minutes sur 63 moteurs courants, 60 utilisateurs simultanés tenus pendant 2 heures sans erreur serveur. Micro-entreprise créée en 4 jours (du 19 au 22 octobre 2026).",
+      "details": {
+        "post": "Fondateur et développeur de VerdiCar (micro-entrepreneur)",
+        "mission": "Concevoir et développer une application mobile qui guide l'acheteur pendant la visite d'une voiture d'occasion et lui rend un verdict clair sur l'intérêt de l'achat, puis préparer son lancement commercial.",
+        "means": "Mon PC, un téléphone Android, Claude (IA d'assistance au développement), React Native et Expo, Supabase, API Google Gemini, GitHub, Render, Netlify, Microsoft Clarity, Google Forms, Meta Business Suite",
+        "constraints": "Premier prototype en une semaine en parallèle des études, budget nul hors abonnement Claude, protection des données (RGPD), droit de la consommation, Android uniquement, utilisable sur place en 4G et sans connaissances en mécanique.",
+        "context": "Passionné de mécanique automobile, j'ai moi-même passé énormément de temps sur l'achat de ma voiture, à repérer les vices cachés possibles dans l'annonce puis pendant la visite. Lorsque mon professeur d'innovation entrepreneuriale nous a demandé de trouver une idée de projet, je me suis demandé comment font les personnes qui n'y connaissent rien pour acheter une voiture d'occasion sans se faire avoir. En cherchant, je n'ai trouvé aucun outil de ce type en France, seulement deux au Royaume-Uni. J'ai donc décidé de créer VerdiCar, destiné aux parents qui achètent pour leur famille, aux étudiants et aux personnes qui font de l'achat-revente.\n\nLe projet, suivi en cours d'innovation entrepreneuriale, a commencé par une semaine de développement intensif de l'application (du 12 au 17 octobre), suivie de la création de ma micro-entreprise (du 19 au 22 octobre). Depuis, je prépare le lancement : marketing, démarches administratives et recherche de financement pour la bêta test Android et les licences.\n\nCôté contraintes, le premier prototype devait fonctionner en une semaine, en parallèle de mes études, avec un budget nul hors abonnement Claude et uniquement des outils gratuits. Les photos ne sont jamais conservées, la position GPS est supprimée et seul un résumé anonyme est gardé, pour respecter le RGPD. L'activité est aussi encadrée par le droit de la consommation (CGU, droit de rétractation, médiateur) et par le statut de micro-entrepreneur. L'application doit être utilisable sur place avec un simple téléphone en 4G, uniquement sur Android pour l'instant faute de compte développeur Apple, et par quelqu'un qui n'y connaît rien en mécanique : la réponse « Je ne sais pas » est toujours possible.",
+        "steps": [
+          {
+            "caption": "Analyser le besoin et vérifier qu'aucun outil équivalent n'existait en France"
+          },
+          {
+            "caption": "Concevoir le parcours d'inspection : 18 points communs et des points propres au moteur et au châssis (base de 63 moteurs courants), pour une visite de 10 à 15 minutes"
+          },
+          {
+            "caption": "Développer l'application Android et son serveur, avec une analyse des photos et des réponses par intelligence artificielle"
+          },
+          {
+            "caption": "Tester la tenue en charge : 60 utilisateurs simulés pendant 2 heures sans erreur serveur, puis viser 5 000 utilisateurs après la bêta pour trouver la limite du système"
+          },
+          {
+            "caption": "Créer l'identité visuelle (logo, site internet) et rédiger les documents légaux (CGU, confidentialité)"
+          },
+          {
+            "caption": "Créer ma micro-entreprise et définir le modèle économique : pré-rapport gratuit, rapport complet payant"
+          },
+          {
+            "caption": "Préparer le lancement : plan marketing, pages Facebook et Instagram, recherche de testeurs"
+          }
+        ],
+        "highlights": "Le test de charge a révélé que la clé d'IA atteignait sa limite dès 4 analyses simultanées : j'ai appris à anticiper les quotas des services externes. J'ai aussi épuisé les crédits gratuits de mon hébergeur en publiant plusieurs fois l'application (112 Mo à chaque fois) et j'ai dû revoir sa distribution. Enfin, j'ai refusé de faire payer avant la visite : le pré-rapport, établi à partir de l'annonce, est gratuit, et le rapport complet se débloque sur place pour 4,99 € (prix de lancement) ou par packs, après vérification de l'achat auprès de Google Play.",
+        "skills": "Ce projet m'a beaucoup appris sur le cadre légal et administratif d'une telle activité, notamment les règles qui encadrent l'usage de l'IA dans un service, et sur la manière de me protéger juridiquement. Pour l'interface, j'ai appliqué la loi de Pareto (80/20) : concentrer mes efforts sur les 20 % de fonctionnalités qui apportent 80 % de la valeur à l'utilisateur.",
+        "liked": "J'ai particulièrement aimé développer l'application et le site avec l'aide de l'IA (vibe coding), et chercher la direction artistique du projet : une identité rassurante, qui inspire confiance et paraît professionnelle sans être trop technique."
+      },
+      "photos": [
+        {
+          "image": "/images/missions/verdicar-vignette.webp",
+          "caption": "Le rapport final et le tampon « Verdict rendu »"
+        },
+        {
+          "image": "/images/missions/verdicar-inspection.webp",
+          "caption": "Une question de l'inspection, avec la réponse « Je ne sais pas »"
+        },
+        {
+          "image": "/images/missions/verdicar-dossier-scelle.webp",
+          "caption": "Le dossier scellé : ce qui a été trouvé, avant le paiement"
+        }
+      ],
+      "draft": false
     }
   ]
 }

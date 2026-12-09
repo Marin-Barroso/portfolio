@@ -153,8 +153,10 @@ export const content = {
     {
       slug: "applications",
       title: "Applications",
-      intro: "À compléter : projets numériques.",
-      items: []
+      intro: "Projets numériques conçus et développés de A à Z.",
+      items: [
+        { title: "VerdiCar", kind: "Projet perso", text: "Application Android qui guide l'inspection d'une voiture d'occasion pendant la visite et rend un verdict clair sur l'intérêt de l'achat.", tags: ["Application mobile", "Entrepreneuriat"], mission: "verdicar-application-inspection-voiture" }
+      ]
     }
   ],
 
