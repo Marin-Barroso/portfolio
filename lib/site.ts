@@ -46,8 +46,19 @@ export const NAV: NavSection[] = [
   },
   {
     label: "Compétences",
-    href: `/competences/${content.skillCategories[0].slug}/`,
-    items: content.skillCategories.map((c) => ({ label: c.title, href: `/competences/${c.slug}/` }))
+    href: "/competences/",
+    // Menu du haut : la liste complète, puis chaque compétence mobilisée dans au moins une mission
+    items: [
+      { label: "Toutes les compétences", href: "/competences/" },
+      ...content.skills.technical
+        .filter((s) => s.missions.some((slug) => content.missions.some((m) => m.slug === slug)))
+        .map((s) => ({ label: s.name, href: `/competences/#${skillAnchor(s.name)}` }))
+    ],
+    // Pied de page : les rubriques, puis la liste complète de toutes les compétences
+    footer: [
+      ...content.skillCategories.map((c) => ({ label: c.title, href: `/competences/${c.slug}/` })),
+      { label: "Liste détaillée", href: "/competences/" }
+    ]
   },
   {
     label: "Projets perso",
@@ -67,6 +78,16 @@ export const NAV: NavSection[] = [
     ]
   }
 ];
+
+// Ancre d'une compétence sur la page /competences/ (« Conformité juridique et RGPD » -> « conformite-juridique-et-rgpd »)
+export function skillAnchor(name: string) {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 export function sameRoute(a: string, b: string) {
   const norm = (p: string) => p.replace(/\/+$/, "") || "/";

@@ -76,13 +76,15 @@ export default function Header() {
                   <Chevron />
                 </button>
                 {open === i && (
-                  <ul className="absolute left-0 top-full mt-2 grid min-w-64 gap-0.5 rounded-2xl border border-white/15 bg-panel p-2 shadow-2xl shadow-black/60">
+                  <ul className="absolute left-0 top-full mt-2 grid max-h-[70vh] min-w-64 gap-0.5 overflow-y-auto rounded-2xl border border-white/15 bg-panel p-2 shadow-2xl shadow-black/60">
                     {s.items.map((it, j) => (
                       <li key={it.href}>
-                        {s.label === "Missions" && j === 1 && <div className="mx-2 my-1 h-px bg-white/15" />}
+                        {(s.label === "Missions" || s.label === "Compétences") && j === 1 && <div className="mx-2 my-1 h-px bg-white/15" />}
                         <Link
                           href={it.href}
                           aria-current={sameRoute(it.href, pathname) ? "page" : undefined}
+                          // Les liens vers une ancre de la même page ne changent pas d'URL de page : on ferme le menu au clic
+                          onClick={() => setOpen(null)}
                           className="block rounded-xl px-3 py-2 text-sm text-fg hover:bg-white/10 aria-[current=page]:bg-white/10 aria-[current=page]:text-aqua"
                         >
                           {it.label}
@@ -141,6 +143,7 @@ export default function Header() {
                         <Link
                           href={it.href}
                           aria-current={sameRoute(it.href, pathname) ? "page" : undefined}
+                          onClick={() => setDrawer(false)}
                           className="block py-1.5 text-fg aria-[current=page]:text-aqua"
                         >
                           {it.label}
