@@ -16,10 +16,15 @@ export default function Home() {
               Marin Barroso, technicien R&amp;D mécanique.
             </h1>
             <p className="mb-6 max-w-2xl text-lg text-soft">{hero.tagline}</p>
-            <p className="mb-8 inline-flex items-center gap-3 rounded-full border border-aqua/40 bg-aqua/10 px-4 py-2 text-sm font-semibold text-aqua">
+            {/* Badge cliquable : mène à la page Alternance (Proditec) */}
+            <Link
+              href="/parcours/alternance/"
+              className="mb-8 inline-flex items-center gap-3 rounded-full border border-aqua/40 bg-aqua/10 px-4 py-2 text-sm font-semibold text-aqua transition-colors hover:border-aqua hover:bg-aqua/20"
+            >
               <span className="h-2 w-2 animate-pulse rounded-full bg-aqua" aria-hidden="true" />
               {hero.badge}
-            </p>
+              <span aria-hidden="true">→</span>
+            </Link>
             <div className="flex flex-wrap gap-3">
               <Link href="/missions/" className="btn-neon">
                 {hero.buttons.missions}
