@@ -128,7 +128,8 @@
         "skills": "Méthodologie de vérification d'un véhicule ; réparer et tester l'état du véhicule ; oser demander de l'aide.",
         "liked": "L'autonomie donnée à un simple stagiaire une fois qu'il a été formé, mais en gardant un certain accompagnement en cas de nécessité."
       },
-      "draft": false
+      "draft": false,
+      "result": "Révision complète et vidange menées jusqu'au bout, puis autonomie confiée sur les interventions après la formation."
     },
     {
       "slug": "soudure-micro-pieux",
@@ -168,7 +169,8 @@
         "skills": "Soudure, vitesse de fabrication.",
         "liked": "La pédagogie avec laquelle on m'a appris à souder."
       },
-      "draft": false
+      "draft": false,
+      "result": "Soudure MIG maîtrisée en production, en tenant le débit de pièces demandé par l'atelier."
     },
     {
       "slug": "restauration-mecanique-moto-50",
@@ -208,7 +210,8 @@
         "skills": "Entretien d'un cyclomoteur, réparation de pièces, mécanique sur cyclomoteur ; pièces redessinées sous CATIA V5 pour les refaire à moindre coût.",
         "liked": "Apprendre et découvrir la mécanique des cyclomoteurs, ce qui a confirmé mon envie de travailler dans ce domaine."
       },
-      "draft": false
+      "draft": false,
+      "result": "Une moto réparée et améliorée jusqu'à être parfaitement fiable, avec quelques pièces redessinées sous CATIA V5 pour les refaire à moindre coût."
     },
     {
       "slug": "restauration-electrique-moto-50",
@@ -249,7 +252,8 @@
         "skills": "Restauration électrique d'un cyclomoteur, réparation de faisceaux électriques.",
         "liked": "Découvrir le monde de l'électricité dans la mécanique."
       },
-      "draft": false
+      "draft": false,
+      "result": "Un faisceau électrique diagnostiqué, réparé, amélioré et testé jusqu'à un fonctionnement fiable."
     },
     {
       "slug": "gestion-pole-mecanique-speed-motors",
@@ -296,7 +300,8 @@
         "skills": "À estimer correctement le temps de réalisation d'un projet client. J'ai aussi appris beaucoup de choses relatives à la gestion de l'humain tant vis-à-vis des clients que de l'équipe qui était à ma charge à la fin de mon stage.",
         "liked": "J'ai particulièrement apprécié la confiance et la reconnaissance que m'a témoignées mon supérieur, ainsi que l'autonomie croissante qu'il m'a laissée, jusqu'à me confier la responsabilité d'une équipe."
       },
-      "draft": false
+      "draft": false,
+      "result": "Planning du pôle mécanique tenu en autonomie, jusqu'à la responsabilité d'une petite équipe en fin de stage."
     },
     {
       "slug": "verdicar-application-inspection-voiture",

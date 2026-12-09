@@ -33,6 +33,14 @@ export default async function MissionPage({ params }: { params: Promise<{ slug: 
       title={m.title}
       intro={`${missionLabel(m)} · ${m.location}`}
     >
+      {/* Résultat mis en avant juste sous le titre : ce que la mission a apporté */}
+      {m.result && (
+        <div className="glass mb-5 border-aqua/50 bg-aqua/[0.08] p-5">
+          <p className="label-mono mb-2">Résultat</p>
+          <p className="text-lg font-semibold text-fg">{m.result}</p>
+        </div>
+      )}
+
       <div className="grid gap-5 lg:grid-cols-[2fr_1fr]">
         <Card>
           <KeyValues
@@ -43,7 +51,6 @@ export default async function MissionPage({ params }: { params: Promise<{ slug: 
               { label: "Mission", value: m.details.mission },
               { label: "Moyens", value: m.details.means },
               { label: "Contraintes", value: m.details.constraints },
-              ...(m.result ? [{ label: "Résultat", value: m.result }] : []),
             ]}
           />
           {/* Les mots-clés déjà listés dans « Compétences mobilisées » ne sont pas répétés */}

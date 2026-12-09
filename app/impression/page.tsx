@@ -273,7 +273,7 @@ export default function PrintPortfolio() {
       {/* 5 à 8. Fiches mission */}
       {[...missions].sort((a, b) => (a.type === b.type ? 0 : a.type === "Pro" ? -1 : 1)).map((m) => (
         // Fiche courte (5 étapes au plus, textes courts) : texte plus grand ; sinon texte normal pour tenir sur moins de pages
-        <Page key={m.slug} id={m.slug} large={m.details.steps.length <= 5 && !longTexts(m)} section={missionLabel(m)}>
+        <Page key={m.slug} id={m.slug} large={m.details.steps.length <= 5 && !longTexts(m)} dense={longTexts(m) && m.details.steps.length <= 5} section={missionLabel(m)}>
           <div>
             <p className="kicker">
               {missionLabel(m)} · {m.type === "Pro" ? "Mission en entreprise" : "Projet personnel"}
